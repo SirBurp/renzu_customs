@@ -3,13 +3,13 @@ Config.Locale = "en"
 -- MAIN CONFIG START
 Config.framework = 'QBCORE' -- FRAMEWORK! , "ESX", "QBCORE"
 Config.Mysql = 'oxmysql' -- "ghmattisql", "mysql-async", "oxmysql"
-Config.renzu_vehicleshopTable = false -- will use exports from vehicleshop vehicles table renzu_vehicleshop/vehicles.lua for pricing and other data.
+Config.renzu_vehicleshopTable = true -- will use exports from vehicleshop vehicles table renzu_vehicleshop/vehicles.lua for pricing and other data.
 Config.usePopui = true -- POPUI or Drawmarker Floating Text https://github.com/renzuzu/renzu_popui
 Config.textUi = "ox" -- ox or popui. NO IT'S OPCIONAL https://github.com/renzuzu/renzu_popui
 Config.showmarker = true -- Drawmarker and FLoating Text
 Config.DisableRepair = false -- Disable Repairing before Showing Upgrade Menu
 Config.OwnedVehiclesOnly = false -- set this to False if you want to allow modifying of non owned vehicles, AKA local cars, spawned cars
-Config.DoNotShowEmptyMods = false -- hide mod menu if no available mod for current vehicle
+Config.DoNotShowEmptyMods = true -- hide mod menu if no available mod for current vehicle
 --JOB
 -- Config.job = 'mechanic' -- Default job (job permission if job is not indicated here Config.Customs) -- OBSOLETE , Configure jobs here Config.Customs
 Config.DefaultJobGradePermmission = 0 -- default jobgrade in each job shop (ignored if its indicated at Config.VehicleMod)
@@ -22,7 +22,7 @@ Config.InteractiveFeature = { -- Enable Disable All Extra Features like: Invento
 }
 --EXTRA OPTION
 Config.PlateSpace = false -- is your plate is ABC 123 format
-Config.VehicleValuetoFormula = false -- if true we will calculate the final cost for each upgrades from the original value from vehicles.table ----- ( IF THIS IS FALSE, the fixed value will be used (var cost from vehicle_mods table))
+Config.VehicleValuetoFormula = true -- if true we will calculate the final cost for each upgrades from the original value from vehicles.table ----- ( IF THIS IS FALSE, the fixed value will be used (var cost from vehicle_mods table))
 Config.VehicleValuePercent = 0.1 -- 0.1 = 10% 0.5 = 50%, 1.0 = 100% (this will be the formula to calculate the total cost for each upgrade)
 Config.VehicleValueList = { -- custom cars that are not exist in vehicles table (vehicles pricing are automatic fetched from DB vehicles table by default)
 	[1] = {model = 'zentorno', value = 100000},
@@ -54,9 +54,9 @@ Config.useturbosound = true -- use custom BOV Sound for each turbo
 Config.turbosoundSync = true -- true = Server Sync Sound? or false = only the driver can hear it
 
 Config.UseCustomEngineUpgrade = true -- enable disable custom engine upgrade
-Config.UseCustomTireUpgrade = true -- enable disable custom tires upgrade
+Config.UseCustomTireUpgrade = false -- enable disable custom tires upgrade
 
-Config.RepairCost = 1500 -- repair cost
+Config.RepairCost = 150 -- repair cost
 -- CUSTOM END
 
 -- FAQ
@@ -324,7 +324,8 @@ Config.Crome = {['Crome'] = 120}
 -- job_grade = MINIMUM job_grade lvl permmision to access the upgrade type (if no indicated, Config.DefaultJobGradePermmission will be used as default) (THIS WILL ONLY WORK if Config.JobPermissionAll = true)
 -- discount = This is Persistent config!, it means Config.JobDiscounts will be ignored as long as this job ex. mechanic is here and job ex. mechanic is in Config.JobDiscounts too. , any unlisted jobs here will be using the default listed here Config.JobDiscounts (if its registered)
 Config.VehicleMod = {
-    ----------Liveries--------
+    
+	----------Liveries--------
 	[48] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -345,7 +346,7 @@ Config.VehicleMod = {
 		camera = {val = 'front', x = -2.1, y = 0.6,z = 1.1},
 	},
 	
-----------Windows--------
+	----------Windows--------
 	[46] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -366,7 +367,7 @@ Config.VehicleMod = {
         type = 'Exterior',
 	},
 	
-----------Tank--------
+	----------Tank--------
 	[45] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -387,7 +388,7 @@ Config.VehicleMod = {
 		camera = {val = 'front', x = 0.2, y = 0.3,z = 0.1},
 	},
 	
-----------Trim--------
+	----------Trim--------
 	[44] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -408,7 +409,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 	
-----------Aerials--------
+	----------Aerials--------
 	[43] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -428,7 +429,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 
-----------Arch cover--------
+	----------Arch cover--------
 	[42] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -450,7 +451,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 
-----------Struts--------
+	----------Struts--------
 	[41] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -471,7 +472,7 @@ Config.VehicleMod = {
         type = 'Performance Parts',
 	},
 	
-----------Air filter--------
+	----------Air filter--------
 	[40] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -492,7 +493,7 @@ Config.VehicleMod = {
         type = 'Performance Parts',
 	},
 	
-----------Engine block--------
+	----------Engine block--------
 	[39] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -513,7 +514,7 @@ Config.VehicleMod = {
         type = 'Performance Parts',
 	},
 
-----------Hydraulics--------
+	----------Hydraulics--------
 	[38] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -533,7 +534,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 	
-----------Trunk--------
+	----------Trunk--------
 	[37] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -555,7 +556,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_trunk_01a',
 	},
 
-----------Speakers--------
+	----------Speakers--------
 	[36] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -575,7 +576,7 @@ Config.VehicleMod = {
         type = 'Interior',
 	},
 
-----------Plaques--------
+	----------Plaques--------
 	[35] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -596,7 +597,7 @@ Config.VehicleMod = {
         type = 'Interior',
 	},
 	
-----------Shift leavers--------
+	----------Shift leavers--------
 	[34] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -617,7 +618,7 @@ Config.VehicleMod = {
         type = 'Interior',
 	},
 	
-----------Steeringwheel--------
+	----------Steeringwheel--------
 	[33] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -638,7 +639,7 @@ Config.VehicleMod = {
         type = 'Interior',
 	},
 	
-----------Seats--------
+	----------Seats--------
 	[32] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -659,7 +660,7 @@ Config.VehicleMod = {
         prop = 'prop_car_seat',
 	},
 	
-----------Door speaker--------
+	----------Door speaker--------
 	[31] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -679,7 +680,7 @@ Config.VehicleMod = {
         type = 'Interior',
 	},
 
-----------Dial--------
+	----------Dial--------
 	[30] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -699,7 +700,7 @@ Config.VehicleMod = {
 		camera = {val = 'left', x = -0.2, y = -0.5,z = 0.9},
         type = 'Interior',
 	},
-----------Dashboard--------
+	----------Dashboard--------
 	[29] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -719,7 +720,7 @@ Config.VehicleMod = {
         type = 'interior',
 	},
 	
-----------Ornaments--------
+	----------Ornaments--------
 	[28] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -739,7 +740,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 	
-----------Trim--------
+	----------Trim--------
 	[27] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -759,7 +760,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 	
-----------Vanity plates--------
+	----------Vanity plates--------
 	[26] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -781,7 +782,7 @@ Config.VehicleMod = {
         prop = 'p_num_plate_01',
 	},
 	
-----------Plate holder--------
+	----------Plate holder--------
 	[25] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -801,7 +802,7 @@ Config.VehicleMod = {
 		camera = {val = 'front', x = 0.1, y = 0.6,z = 0.4},
         type = 'cosmetic',
 	},
----------Back Wheels---------
+	---------Back Wheels---------
 	[24] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -822,7 +823,7 @@ Config.VehicleMod = {
 		bone = 'wheel_lr',
         prop = 'imp_prop_impexp_wheel_03a',
 	},
----------Front Wheels---------
+	---------Front Wheels---------
 	[23] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -844,7 +845,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_wheel_03a',
 		list = {WheelType = {Sport = 0, Muscle = 1, Lowrider = 2, SUV = 3, Offroad = 4,Tuner = 5, BikeWheel = 6, HighEnd = 7 , BennysWheel = 8, BespokeWheel = 9, Dragster = 10, Street = 11 } , WheelColor = allcolors, Accessories = { CustomTire = 1, BulletProof = 1, SmokeColor = 1, DriftTires = 1} } -- BennysWheel = 8, BespokeWheel = 9
 	},
----------Headlights---------
+	---------Headlights---------
 	[22] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -865,7 +866,7 @@ Config.VehicleMod = {
         prop = 'v_ind_tor_bulkheadlight',
 	},
 	
-----------Turbo---------
+	----------Turbo---------
 	[18] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -886,7 +887,7 @@ Config.VehicleMod = {
 		list = {Default = 0, Turbo = 1}
 	},
 	
------------Armor-------------
+	-----------Armor-------------
 	[16] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -907,7 +908,7 @@ Config.VehicleMod = {
         type = 'Shell',
 	},
 
----------Suspension-----------
+	---------Suspension-----------
 	[15] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -927,7 +928,7 @@ Config.VehicleMod = {
 		multicostperlvl = true,
         type = 'Performance Parts',
 	},
------------Horn----------
+	-----------Horn----------
     [14] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -947,7 +948,7 @@ Config.VehicleMod = {
 		camera = {val = 'middle', x = 2.1, y = 2.1,z = -0.1},
         type = 'cosmetic',
     },
------------Transmission-------------
+	-----------Transmission-------------
     [13] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -969,7 +970,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_gearbox_01',
 	},
 	
------------Brakes-------------
+	-----------Brakes-------------
 	[12] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -991,7 +992,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_brake_caliper_01a',
 	},
 	
-------------Engine----------
+	------------Engine----------
 	[11] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1034,7 +1035,7 @@ Config.VehicleMod = {
         type = 'exterior',
 	},
 	
-------------Fenders---------
+	------------Fenders---------
 	[8] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1055,7 +1056,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_car_panel_01a'
 	},
 	
-------------Hood----------
+	------------Hood----------
 	[7] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1077,7 +1078,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_bonnet_02a',
 	},
 	
-----------Grille----------
+	----------Grille----------
 	[6] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1098,7 +1099,7 @@ Config.VehicleMod = {
         type = 'cosmetic',
 	},
 	
-----------Roll cage----------
+	----------Roll cage----------
 	[5] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1120,7 +1121,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_rear_bars_01b'
 	},
 	
-----------Exhaust----------
+	----------Exhaust----------
 	[4] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1142,7 +1143,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_exhaust_01',
 	},
 	
-----------Skirts----------
+	----------Skirts----------
 	[3] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1163,7 +1164,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_rear_bumper_01a',
 	},
 	
------------Rear bumpers----------
+	-----------Rear bumpers----------
 	[2] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1186,7 +1187,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_rear_bumper_03a',
 	},
 	
-----------Front bumpers----------
+	----------Front bumpers----------
 	[1] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
@@ -1210,7 +1211,7 @@ Config.VehicleMod = {
         prop = 'imp_prop_impexp_front_bumper_01a',
 	},
 	
-----------Spoiler----------
+	----------Spoiler----------
 	[0] = {
 		job_grade = { -- default job grade to access this Upgrade Feature (this option will work only if Config.JobPermissionAll is true
 			['mechanic'] = 0,
