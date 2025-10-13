@@ -45,6 +45,7 @@ RegisterServerCallBack_('renzu_customs:itemavailable', function (source, cb, id,
         inventory = json.decode(result[1].inventory) or {}
         if inventory[item] ~= nil and inventory[item] > 0 then
             inventory[item] = inventory[item] - 1
+            if inventory[item] == 0 then inventory[item] = nil end
             CustomsSQL(Config.Mysql,'execute','UPDATE renzu_customs SET inventory = @inventory WHERE shop = @shop', {
                 ['@inventory'] = json.encode(inventory),
                 ['@shop'] = id,
