@@ -17,7 +17,103 @@ end)
 
 CreateThread(function()
     Wait(500)
-    while true do
+    local mechanicPoints = {}
+    for k,v in pairs(Config.Customs) do
+        mechanicPoints[k] = {} 
+        local point = lib.points.new({
+            coords = v.shopcoord,
+            distance = v.radius,
+            iFeatures = {paintmenu = 0, stockroom = 0, garage_inventory = 0},
+            current = k,
+            cData = v
+            })
+        function point:onEnter()
+            if Config.InteractiveFeature['paintmenu'] and ShopPermmision(self.current,'paintmenu') then
+                local parameters = {
+                    coords = self.cData.paintmenu.coord,
+                    name = self.current .. '_paintmenu',
+                    options = {
+                        {
+                            label = 'Paint Menu',
+                            distance = 1.5,
+                            onSelect = function(data)
+                                TriggerEvent('renzu_customs:openpaintmenu', self.current)
+                            end
+                        }
+                    }
+                }
+                self.iFeatures.paintmenu = exports.ox_target:addSphereZone(parameters)
+            end
+            if Config.InteractiveFeature['stockroom'] and ShopPermmision(self.current,'stockroom') then
+                local parameters = {
+                    coords = self.cData.stockroom.coord,
+                    name = self.current .. '_stockroom',
+                    options = {
+                        {
+                            label = 'Stock Room',
+                            distance = 1.5,
+                            onSelect = function(data)
+                                TriggerEvent('renzu_customs:openstockroom',self.current)
+                            end
+                        }
+                    }
+                }
+                self.iFeatures.stockroom = exports.ox_target:addSphereZone(parameters)
+            end
+            if Config.InteractiveFeature['garage_inventory'] and ShopPermmision(self.current,'garage_inventory') then
+                local options = {
+                    {
+                    name = 'renzu_customs:VehicleParts',
+                    label = 'Check vehicle parts',
+                    distance = 2.5,
+                    canInteract = function(entity, distance, coords, name, boneId)
+                        if GetVehicleDoorLockStatus(entity) > 1 then return end
+                        return true
+                    end,
+                    onSelect = function(data)
+                        TriggerEvent('renzu_customs:vehiclemod',data.entity)
+                    end
+                    }
+                }
+                exports.ox_target:addGlobalVehicle(options)
+                
+                local parameters = {
+                    coords = self.cData.garage_inventory.coord,
+                    name = self.current .. '_garage_inventory',
+                    options = {
+                        {
+                            label = 'Open garage inventory',
+                            distance = 1.5,
+                            onSelect = function(data)
+                                TriggerEvent('renzu_customs:openinventory',self.current)
+                            end
+                        },
+                        {
+                            label = 'Store vehicle parts',
+                            distance = 1.5,
+                            onSelect = function(data)
+                                TriggerEvent('renzu_customs:storemod',self.current,Config.VehicleMod[tostore[1]],tostore[2],false,false,true) -- TODO falla el mod
+                            end
+                        }
+                    }
+                }
+                self.iFeatures.garage_inventory = exports.ox_target:addSphereZone(parameters)
+            end
+            TriggerEvent('renzu_customs:ingarage',v,k)
+        end
+        function point:onExit()
+            insidegarage = false
+            if Config.InteractiveFeature['paintmenu'] and ShopPermmision(k,'paintmenu') then exports.ox_target:removeZone(self.iFeatures.paintmenu) end
+            if Config.InteractiveFeature['stockroom'] and ShopPermmision(k,'stockroom') then exports.ox_target:removeZone(self.iFeatures.stockroom) end
+            if Config.InteractiveFeature['garage_inventory'] and ShopPermmision(k,'garage_inventory') then 
+                exports.ox_target:removeZone(self.iFeatures.garage_inventory) 
+                exports[target]:RemoveGlobalVehicle('renzu_customs:VehicleParts')
+            end
+        end
+        mechanicPoints[k] = point
+    end
+
+    --[[ while true do
         for k,v in pairs(Config.Customs) do
             local distance = #(GetEntityCoords(PlayerPedId()) - vector3(v.shopcoord.x,v.shopcoord.y,v.shopcoord.z))
             if distance < v.radius then
@@ -32,7 +128,7 @@ CreateThread(function()
             end
         end
         Wait(1000)
-    end
+    end ]]--
 end)
 
 Citizen.CreateThread(function()
