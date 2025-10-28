@@ -3,7 +3,7 @@ AddEventHandler('renzu_customs:ingarage', function(garage,garage_id)
     currentprivate = garage_id
     local garage = garage
     insidegarage = true
-
+    --[[
     CreateThread(function()
         Wait(2000)
         local stats_show = nil
@@ -131,7 +131,7 @@ AddEventHandler('renzu_customs:ingarage', function(garage,garage_id)
                 TriggerEvent('renzu_popui:closeui')
             elseif Config.InteractiveFeature['garage_inventory'] and not carrymode and carrymod and inventorydis < 2 and ShopPermmision(currentprivate,'garage_inventory') then
                 if inventorydis < 2 and ShopPermmision(currentprivate,'garage_inventory') and Config.showmarker then
-                    DrawMarkerInput(vector3(inv.coord.x,inv.coord.y,inv.coord.z),'Press [E] Store','renzu_customs:storemod',false,'store_mod',{currentprivate,Config.VehicleMod[tostore[1]],tostore[2],false,false,true},true)
+                    DrawMarkerInput(vector3(inv.coord.x,inv.coord.y,inv.coord.z),'Press [E] Store','renzu_customs:storemod',false,'store_mod',{currentprivate,Config.VehicleMod[ tostore[1] ],tostore[2],false,false,true},true)
                 end
                 if Config.usePopui then
                     local table = {
@@ -143,7 +143,7 @@ AddEventHandler('renzu_customs:ingarage', function(garage,garage_id)
                         ['fa'] = '<i class="fas fa-car"></i>',
                         ['invehicle_title'] = 'Press [E] Open Inventory',
                         --{index,lvl,k,nearveh,Config.VehicleMod[index]}
-                        ['custom_arg'] = {currentprivate,Config.VehicleMod[tostore[1]],tostore[2],false,false,true}, -- example: {1,2,3,4}
+                        ['custom_arg'] = {currentprivate,Config.VehicleMod[ tostore[1] ],tostore[2],false,false,true}, -- example: {1,2,3,4}
                     }
                     TriggerEvent('renzu_popui:drawtextuiwithinput',table)
                     while inventorydis < 3 and not carrymode and carrymod do
@@ -155,7 +155,7 @@ AddEventHandler('renzu_customs:ingarage', function(garage,garage_id)
             end
             Wait(1000)
         end
-    end)
+    end) ]]--
 end)
 
 RegisterNetEvent('renzu_customs:openinventory')
